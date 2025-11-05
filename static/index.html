@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital AI Agent Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Kustomisasi tema Tailwind untuk palet warna "hospital green" (teal)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hospital-green': {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6', // Primary
+                            600: '#0d9488', // Darker
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Style kustom untuk bubble chat (diganti ke hijau) */
+        .chat-bubble-user {
+            @apply bg-hospital-green-600 text-white p-3 rounded-lg max-w-xs ml-auto shadow;
+        }
+        .chat-bubble-bot {
+            @apply bg-gray-200 text-gray-800 p-3 rounded-lg max-w-xs mr-auto shadow;
+        }
+        
+        /* Style untuk scrollbar (dari kode Anda) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-gray-400 rounded-full;
+        }
+        ::-webkit-scrollbar-track {
+            @apply bg-gray-100;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans leading-normal tracking-normal">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold text-hospital-green-700 ml-2">MediCare AI</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-hospital-green-700 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Home</a>
+                    <a href="#fitur" class="text-gray-600 hover:text-hospital-green-700 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Fitur</a>
+                    <a href="#layanan" class="text-gray-600 hover:text-hospital-green-700 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Layanan AI</a>
+                    <a href="#" class="text-gray-600 hover:text-hospital-green-700 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Tentang Kami</a>
+                </div>
+                <a href="#" class="hidden md:inline-block bg-hospital-green-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-hospital-green-700 transition duration-150">
+                    Login Pasien
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-hospital-green-700 text-white">
+        <div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-extrabold sm:text-5xl lg:text-6xl tracking-tight">
+                Selamat Datang di MediCare AI
+            </h1>
+            <p class="mt-4 text-xl text-hospital-green-100 max-w-3xl mx-auto">
+                Dapatkan bantuan medis awal dan informasi jadwal operasi dengan agen cerdas kami, kapan saja, di mana saja.
+            </p>
+            <a href="#layanan" class="mt-8 inline-block bg-white text-hospital-green-700 font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300">
+                Mulai Gunakan Layanan
+            </a>
+        </div>
+    </header>
+
+    <section id="fitur" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Layanan Cerdas Kami</h2>
+                <p class="mt-3 text-lg text-gray-500">Dirancang untuk efisiensi dan kenyamanan Anda.</p>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-5xl mb-4">💬</div>
+                    <h3 class="text-xl font-semibold text-gray-900">AI Triage Chatbot</h3>
+                    <p class="mt-2 text-base text-gray-600">
+                        Dapatkan evaluasi gejala awal secara instan. Agen kami akan membantu mengarahkan Anda ke penanganan yang tepat.
+                    </p>
+                </div>
+                <div class="bg-gray-50 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-5xl mb-4">📅</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Penjadwal Operasi</h3>
+                    <p class="mt-2 text-base text-gray-600">
+                        Sistem cerdas untuk mengelola dan mengoptimalkan jadwal ruang operasi, memastikan ketersediaan tim medis.
+                    </p>
+                </div>
+                <div class="bg-gray-50 rounded-lg shadow-lg p-6 flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    <div class="text-5xl mb-4">🧑‍⚕️</div>
+                    <h3 class="text-xl font-semibold text-gray-900">Informasi Kesehatan</h3>
+                    <p class="mt-2 text-base text-gray-600">
+                        Tanyakan apa saja tentang prosedur rumah sakit, jam besuk, atau informasi kesehatan umum lainnya.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="layanan" class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900">Interaksi Agen AI</h2>
+            <p class="mt-3 text-lg text-gray-500">Silakan gunakan alat di bawah ini untuk memulai.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <div class="bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col" style="height: 75vh;">
+                <div class="p-5 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-800">Patient Triage Chatbot</h2>
+                    <p class="text-sm text-gray-500 mt-1">Chat dengan agen AI untuk triase awal.</p>
+                </div>
+                
+                <div id="chat-window" class="flex-1 p-6 space-y-4 overflow-y-auto">
+                    </div>
+                
+                <div class="p-5 bg-gray-50 border-t border-gray-200">
+                    <form id="chat-form" class="flex space-x-3">
+                        <input type="text" id="chat-input"
+                               class="flex-1 border-gray-300 rounded-md shadow-sm focus:ring-hospital-green-500 focus:border-hospital-green-500"
+                               placeholder="Ketik keluhan Anda..." autocomplete="off">
+                        <button type="submit" id="send-button"
+                                class="bg-hospital-green-600 text-white px-5 py-2 rounded-md font-medium hover:bg-hospital-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hospital-green-500 disabled:opacity-50 transition duration-150">
+                            Kirim
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col" style="height: 75vh;">
+                <div class="p-5 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-800">Operating Room (OR) Scheduler</h2>
+                    <p class="text-sm text-gray-500 mt-1">Memicu agen penjadwalan untuk permintaan operasi.</p>
+                </div>
+                
+                <div class="p-6">
+                    <form id="or-form">
+                        <label for="request-id-input" class="block text-sm font-medium text-gray-700">
+                            Surgery Request ID
+                        </label>
+                        <div class="mt-1 flex space-x-3">
+                            <input type="number" id="request-id-input"
+                                   class="flex-1 border-gray-300 rounded-md shadow-sm focus:ring-hospital-green-500 focus:border-hospital-green-500"
+                                   placeholder="Contoh: 1 atau 2" required>
+                            <button type="submit" id="run-scheduler-button"
+                                    class="bg-hospital-green-600 text-white px-5 py-2 rounded-md font-medium hover:bg-hospital-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hospital-green-500 disabled:opacity-50 transition duration-150">
+                                Jalankan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="p-6 pt-0 flex-1 flex flex-col">
+                    <h3 class="text-sm font-medium text-gray-700 mb-2">Status Permintaan:</h3>
+                    
+                    <div id="or-status-wrapper" class="hidden flex-1 bg-gray-50 border border-gray-200 rounded-lg flex flex-col items-center justify-center text-center p-6">
+                        
+                        <div id="or-status-icon" class="mb-4">
+                            </div>
+                        
+                        <h4 id="or-status-title" class="text-xl font-semibold text-gray-900"></h4>
+                        
+                        <p id="or-status-message" class="mt-2 text-base text-gray-600 max-w-sm"></p>
+                    
+                    </div>
+                </div>
+                </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-hospital-green-900 text-gray-300 mt-16">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 MediCare AI. Semua hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // === ELEMEN CHAT TRIAGE ===
+            const chatWindow = document.getElementById('chat-window');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+            
+            let triageSessionId = null;
+
+            // --- PERBAIKAN: Fungsi ini sekarang me-render Markdown sederhana ---
+            function addMessageToChat(message, isUser = false) {
+                const bubble = document.createElement('div');
+                bubble.className = isUser ? 'chat-bubble-user' : 'chat-bubble-bot';
+                
+                // 1. Sanitasi dasar untuk keamanan
+                let safeMessage = message.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                
+                // 2. Terapkan Markdown (Bold dan Newlines)
+                safeMessage = safeMessage.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                safeMessage = safeMessage.replace(/\n/g, '<br>');
+                
+                bubble.innerHTML = safeMessage; 
+                
+                chatWindow.appendChild(bubble);
+                // Auto-scroll ke bawah
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+            // --- AKHIR PERBAIKAN ---
+
+            // Fungsi untuk mengatur status loading chat
+            function setChatLoading(isLoading) {
+                chatInput.disabled = isLoading;
+                sendButton.disabled = isLoading;
+                sendButton.innerText = isLoading ? '...' : 'Kirim';
+            }
+
+            // Pesan sambutan awal dari Bot
+            addMessageToChat('Halo! Saya adalah agen triase medis. Apa keluhan utama Anda hari ini?', false);
+
+            // Handler untuk submit form chat
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                addMessageToChat(message, true);
+                chatInput.value = '';
+                setChatLoading(true);
+
+                try {
+                    const response = await fetch('/api/triage/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            message: message, 
+                            session_id: triageSessionId 
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.json();
+                        throw new Error(errData.detail || `HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    
+                    // Simpan session_id untuk percakapan berikutnya
+                    triageSessionId = data.session_id; 
+                    
+                    // Tampilkan respons bot
+                    addMessageToChat(data.response, false);
+
+                } catch (error) {
+                    console.error('Error chatting with triage API:', error);
+                    addMessageToChat(`Maaf, terjadi kesalahan: ${error.message}. Silakan coba lagi.`, false);
+                } finally {
+                    setChatLoading(false);
+                    chatInput.focus();
+                }
+            });
+
+
+            // === ELEMEN PENJADWAL OR (BARU) ===
+            const orForm = document.getElementById('or-form');
+            const requestIdInput = document.getElementById('request-id-input');
+            const runSchedulerButton = document.getElementById('run-scheduler-button');
+            
+            // Elemen Kartu Status yang Baru
+            const orStatusWrapper = document.getElementById('or-status-wrapper');
+            const orStatusIcon = document.getElementById('or-status-icon');
+            const orStatusTitle = document.getElementById('or-status-title');
+            const orStatusMessage = document.getElementById('or-status-message');
+
+            // Ikon SVG untuk status
+            const icons = {
+                loading: `<svg class="animate-spin h-10 w-10 text-hospital-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>`,
+                success: `<svg class="h-12 w-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                          </svg>`,
+                error:   `<svg class="h-12 w-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                          </svg>`
+            };
+
+            // Fungsi untuk memperbarui kartu status
+            function updateSchedulerStatus(state, title, message) {
+                orStatusWrapper.classList.remove('hidden'); // Tampilkan kartu
+                
+                if (state === 'loading') {
+                    orStatusIcon.innerHTML = icons.loading;
+                    orStatusTitle.className = "text-xl font-semibold text-gray-900";
+                } else if (state === 'success') {
+                    orStatusIcon.innerHTML = icons.success;
+                    orStatusTitle.className = "text-xl font-semibold text-green-600";
+                } else if (state === 'error') {
+                    orStatusIcon.innerHTML = icons.error;
+                    orStatusTitle.className = "text-xl font-semibold text-red-600";
+                }
+                
+                orStatusTitle.innerText = title;
+                orStatusMessage.innerText = message;
+            }
+
+            // Fungsi untuk mengatur status loading tombol form
+            function setSchedulerLoading(isLoading) {
+                requestIdInput.disabled = isLoading;
+                runSchedulerButton.disabled = isLoading;
+                runSchedulerButton.innerText = isLoading ? '...' : 'Jalankan';
+            }
+
+            // Handler untuk submit form scheduler
+            orForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const requestId = parseInt(requestIdInput.value, 10);
+                if (isNaN(requestId)) {
+                    updateSchedulerStatus('error', 'Input Tidak Valid', 'ID Permintaan harus berupa angka.');
+                    return;
+                }
+
+                setSchedulerLoading(true);
+                updateSchedulerStatus('loading', 'Sedang Memproses...', `Mencari jadwal untuk Request ID: ${requestId}. Harap tunggu...`);
+
+                try {
+                    const response = await fetch('/api/or-scheduler/run', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ request_id: requestId })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        // Tangani error dari FastAPI
+                        throw new Error(data.detail || `HTTP error! status: ${response.status}`);
+                    }
+                    
+                    // Jika sukses, tampilkan pesan berhasil (bukan log)
+                    // Kita asumsikan jika tidak ada error, berarti sukses
+                    updateSchedulerStatus('success', 
+                        'Jadwal Berhasil Dibuat!', 
+                        `Jadwal untuk Request ID ${requestId} telah dicatat. Staf kami akan menghubungi Anda untuk konfirmasi akhir.`
+                    );
+
+                } catch (error) {
+                    console.error('Error running OR scheduler:', error);
+                    // Tampilkan pesan error yang sebenarnya
+                    updateSchedulerStatus('error', 'Jadwal Gagal', error.message);
+                } finally {
+                    setSchedulerLoading(false);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

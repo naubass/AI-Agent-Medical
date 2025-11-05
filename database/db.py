@@ -91,40 +91,68 @@ try:
     
     print("Semua tabel berhasil dibuat atau sudah ada.")
 
+    # --- Blok INSERT Data ---
+    
+    # Hapus data lama agar bisa dijalankan berulang kali (opsional, tapi bersih)
+    try:
+        mycursor.execute("SET FOREIGN_KEY_CHECKS = 0")
+        mycursor.execute("TRUNCATE TABLE doctor_schedules")
+        mycursor.execute("TRUNCATE TABLE or_schedules")
+        mycursor.execute("TRUNCATE TABLE staff_schedules")
+        mycursor.execute("TRUNCATE TABLE surgery_requests")
+        mycursor.execute("SET FOREIGN_KEY_CHECKS = 1")
+        print("Data lama di-TRUNCATE (dibersihkan).")
+    except mysql.connector.Error as trunc_err:
+        print(f"Gagal membersihkan data lama: {trunc_err}")
+
+
     INSERT_INTO_DOCTOR_SCHEDULES = """
     INSERT INTO doctor_schedules (doctor_name, spesialisasi, available_slots)
     VALUES 
-        ('Dr. Budi, Sp.PD', 'Penyakit Dalam', '["2023-08-01", "2023-08-02", "2023-08-03"]'), 
-        ('Dr. Siti, Sp.JP', 'Jantung', '["2023-08-01", "2023-08-02", "2023-08-03"]'), 
-        ('Dr. Joko, Sp.BTKV', 'Bedah Jantung', '["2023-08-01", "2023-08-02", "2023-08-03"]'),
-        ('Dr. Andi, Sp.OG', 'Kandungan', '["2023-08-01", "2023-08-02", "2023-08-03"]');
+        ('Dr. Budi, Sp.PD', 'Penyakit Dalam', '["2025-11-06 10:00", "2025-11-07 11:00"]'), 
+        ('Dr. Siti, Sp.JP', 'Jantung', '["2025-11-06 09:00", "2025-11-08 14:00"]'), 
+        ('Dr. Joko, Sp.BTKV', 'Bedah Jantung', '["2025-11-07 10:00", "2025-11-09 11:00"]'),
+        ('Dr. Andi, Sp.OG', 'Kandungan', '["2025-11-06 13:00", "2025-11-08 15:00"]'),
+        ('Dr. Sara, Sp.S', 'Saraf', '["2025-11-06 14:00", "2025-11-07 16:00"]');
     """
 
     INSERT_INTO_OR_SCHEDULES = """
     INSERT INTO or_schedules (room_id, room_type, booked_slots)
     VALUES 
-        ('OR-001', 'Bedah Jantung', '["2023-08-01", "2023-08-02", "2023-08-03"]'),
-        ('OR-002', 'Umum', '["2023-08-01", "2023-08-02", "2023-08-03"]');
+        ('OR-001', 'Bedah Jantung', '["2025-11-06 08:00"]'),
+        ('OR-002', 'Umum', '["2025-11-07 09:00"]');
     """
 
     INSERT_INTO_STAFF_SCHEDULES = """
     INSERT INTO staff_schedules (staff_name, role, available_slots)
     VALUES 
-        ('Ana Staff', 'Perawat Bedah', '["2023-08-01", "2023-08-02", "2023-08-03"]'),
-        ('Budi Staff', 'Perawat Bedah', '["2023-08-01", "2023-08-02", "2023-08-03"]');
+        ('Ana Staff', 'Perawat Bedah', '["2025-11-06", "2025-11-07", "2025-11-08"]'),
+        ('Budi Staff', 'Perawat Bedah', '["2025-11-06", "2025-11-07", "2025-11-08"]'),
+        ('Cici Staff', 'Anestesiologi', '["2025-11-06", "2025-11-07", "2025-11-08"]');
     """
+
+    # --- INI ADALAH BLOK YANG BARU DITAMBAHKAN ---
+    INSERT_INTO_SURGERY_REQUEST = """
+    INSERT INTO surgery_requests (patient_name, procedure_name, surgeon_name, urgency, status)
+    VALUES 
+        ('Budi Santoso', 'Bedah Jantung Koroner', 'Dr. Joko, Sp.BTKV', 'Tinggi', 'PENDING'),
+        ('Siti Aminah', 'Operasi Caesar', 'Dr. Andi, Sp.OG', 'Sedang', 'PENDING'),
+        ('Agus Salim', 'Pengangkatan Tumor Otak', 'Dr. Sara, Sp.S', 'Tinggi', 'COMPLETED');
+    """
+    # -----------------------------------------------
 
     try:
         mycursor.execute(INSERT_INTO_DOCTOR_SCHEDULES)
         mycursor.execute(INSERT_INTO_OR_SCHEDULES)
         mycursor.execute(INSERT_INTO_STAFF_SCHEDULES)
+        mycursor.execute(INSERT_INTO_SURGERY_REQUEST) # <-- BARIS BARU
         
         # Commit perubahan data ke database
         mydb.commit()
         print(f"Berhasil memasukkan data awal. Jumlah baris terpengaruh: {mycursor.rowcount}")
         
     except mysql.connector.Error as err:
-        print(f"Gagal memasukkan data (mungkin data sudah ada?): {err}")
+        print(f"Gagal memasukkan data: {err}")
         mydb.rollback() # Batalkan jika ada error
     
     print(f"Skrip database 'rumah_sakit' selesai dieksekusi.")
