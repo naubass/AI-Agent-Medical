@@ -256,7 +256,7 @@ def create_triage_graph(llm: ChatGoogleGenerativeAI):
     
     workflow.add_conditional_edges(
         "scheduler_agent",
-         lambda s: "error_to_user" if s.get("error_message") else ("call_tools" if state["messages"][-1].tool_calls else "end_of_flow"),
+         lambda s: "error_to_user" if s.get("error_message") else ("call_tools" if s["messages"][-1].tool_calls else "end_of_flow"),
         {
             "call_tools": "call_tools",
             "end_of_flow": END, # Jika scheduler tidak memanggil tool (misal tidak ada spesialis)

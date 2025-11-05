@@ -100,18 +100,24 @@ def triage_rag_tools(symptoms: str) -> str:
         return "Error: LLM not initialized."
     
     prompt = ChatPromptTemplate.from_template("""
-    Anda adalah asisten medis. Berdasarkan konteks (protokol triase) dan gejala pasien, 
-    tentukan level urgensi dan rekomendasi spesialis.
+    **Instruksi Ketat: Jawab HANYA berdasarkan Konteks yang disediakan.**
+    Anda adalah asisten medis yang tugasnya adalah mencocokkan gejala pasien dengan protokol triase.
     
-    Konteks:
+    **Konteks (Protokol Triase):**
     {context}
     
-    Gejala Pasien: {input}
+    **Gejala Pasien:** {input}
     
-    Jawaban (format JSON):
+    **Tugas Anda:**
+    1.  Periksa **HANYA** dokumen di **Konteks**.
+    2.  Temukan protokol yang paling cocok dengan Gejala Pasien.
+    3.  Ekstrak "urgency" dan "recommended_specialist" dari protokol tersebut.
+    4.  **PENTING: Jika tidak ada protokol di Konteks yang cocok, JANGAN MENEBAK.** Kembalikan "urgency": "Tidak Diketahui" dan "recommended_specialist": null.
+    
+    Jawaban (HANYA format JSON):
     {{
-      "urgency": "Tinggi/Sedang/Rendah",
-      "recommended_specialist": "Nama Spesialisasi"
+      "urgency": "Tinggi/Sedang/Rendah/Tidak Diketahui",
+      "recommended_specialist": "Nama Spesialisasi" | null
     }}
     """)
     document_chain = create_stuff_documents_chain(llm, prompt)
