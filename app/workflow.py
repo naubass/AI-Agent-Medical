@@ -27,7 +27,7 @@ class ORSchedulerAgentService(TypedDict):
     messages: Annotated[List[BaseMessage], lambda x, y: x + y]
     request_id: int
     request_details: dict
-    procedure_requirements: dict
+    procedure_requirements: dict 
     resource_analysis: dict
     final_schedule: dict
     error_message: str
